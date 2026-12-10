@@ -19,10 +19,10 @@
     />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="PacketLark" />
-    <meta property="og:url" content="https://abrar225.github.io/packetlark/" />
-    <meta property="og:image" content="https://abrar225.github.io/packetlark/brand/packetlark-social.png" />
+    <meta property="og:url" content="https://packetlark.knackhound.online/" />
+    <meta property="og:image" content="https://packetlark.knackhound.online/brand/packetlark-social.png" />
     <meta name="twitter:card" content="summary_large_image" />
-    <link rel="canonical" href="https://abrar225.github.io/packetlark/" />
+    <link rel="canonical" href="https://packetlark.knackhound.online/" />
     <title>PacketLark — Make sense of every request.</title>
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="assets/landing.css" />
@@ -355,6 +355,40 @@ npm start</code></pre>
           <div class="install-foot">
             <span class="tiny-dot success"></span>Then open localhost:4040
             <span>→</span>
+          </div>
+        </div>
+      </section>
+      <section class="start-section wrap" id="agents">
+        <div>
+          <span class="section-kicker">With your coding agent</span>
+          <h2>Let your agent<br />run the requests.</h2>
+          <p>
+            PacketLark includes a local MCP server. Register it once with Codex
+            or Claude Code, and your agent can list your saved collections, run
+            them, and send a request. It runs on your machine, against the
+            workspace you choose.
+          </p>
+          <p>
+            Check the paths before you register it, and keep your client’s
+            approval prompts on.
+          </p>
+        </div>
+        <div class="install-block">
+          <div class="install-heading">
+            <span>Register the local MCP server</span>
+          </div>
+          <pre><code># Codex
+codex mcp add packetlark -- \
+  node /absolute/path/to/packetlark/bin/packetlark.js mcp \
+  --workspace /absolute/path/to/api-project
+
+# Claude Code
+claude mcp add --transport stdio packetlark -- \
+  node /absolute/path/to/packetlark/bin/packetlark.js mcp \
+  --workspace /absolute/path/to/api-project</code></pre>
+          <div class="install-foot">
+            <span class="tiny-dot success"></span>Tools: list_collections,
+            run_collection, send_request
           </div>
         </div>
       </section>
