@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="An open-source API workbench that stays on your machine. Send requests, capture HTTP traffic, and turn real responses into an OpenAPI starting point."
+    />
+    <meta name="theme-color" content="#101016" />
+    <meta name="color-scheme" content="dark light" />
+    <meta
+      property="og:title"
+      content="PacketLark — Make sense of every request."
+    />
+    <meta
+      property="og:description"
+      content="Your APIs. Your machine. A little more clarity."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="PacketLark" />
+    <meta property="og:url" content="https://packetlark.knackhound.online/" />
+    <meta property="og:image" content="https://packetlark.knackhound.online/brand/packetlark-social.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href="https://packetlark.knackhound.online/" />
+    <title>PacketLark — Make sense of every request.</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="assets/landing.css" />
+    <link rel="stylesheet" href="landing.css" />
+    <script defer src="assets/landing.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <a class="wordmark" href="#" aria-label="PacketLark home"
+        ><img src="brand/packetlark-symbol.svg" width="40" height="40" alt="" /><span
+          >PacketLark<span class="wordmark-detail"> / api workbench</span></span
+        ></a
+      >
+      <nav aria-label="Main navigation">
+        <a href="#workbench">Workbench</a><a href="#capture">Traffic to spec</a
+        ><a href="#principles">Why PacketLark</a>
+      </nav>
+      <a class="header-github" href="https://github.com/abrar225/packetlark"
+        ><i data-lucide="github"></i><span>GitHub</span
+        ><i data-lucide="arrow-up-right"></i
+      ></a>
+    </header>
+    <main id="main">
+      <section class="hero wrap">
+        <div class="hero-topline">
+          <span
+            ><span class="signal-dot"></span>A local space for your APIs</span
+          ><span class="release-note">Open source. Still taking shape.</span>
+        </div>
+        <div class="hero-composition">
+          <div class="hero-copy">
+            <h1>
+              <span>Make sense</span><span>of every</span><span>request.</span>
+            </h1>
+            <p>
+              From the first HTTP call to the shape of an API.<br />A focused
+              workbench, right on your machine.
+            </p>
+            <div class="hero-actions">
+              <a class="button button-primary" href="#start"
+                ><span>Start building locally</span
+                ><i data-lucide="arrow-up-right"></i></a
+              ><a class="quiet-link" href="#workbench"
+                >Take a look inside<i data-lucide="arrow-down"></i
+              ></a>
+            </div>
+          </div>
+          <div class="signal-art" aria-hidden="true">
+            <div class="orbit-label label-request">
+              <span class="tiny-dot"></span>request.out
+            </div>
+            <svg class="signal-svg" viewBox="0 0 560 560" fill="none">
+              <defs>
+                <linearGradient
+                  id="ribbon"
+                  x1="110"
+                  y1="110"
+                  x2="460"
+                  y2="450"
+                  gradientUnits="userSpaceOnUse"
+                >
+                  <stop stop-color="#ece5ff" />
+                  <stop offset=".4" stop-color="#bda9ff" />
+                  <stop offset="1" stop-color="#6e50bd" />
+                </linearGradient>
+                <pattern
+                  id="grid"
+                  width="35"
+                  height="35"
+                  patternUnits="userSpaceOnUse"
+                >
+                  <path d="M35 0H0V35" stroke="#bda9ff" stroke-opacity=".10" />
+                </pattern>
+              </defs>
+              <circle
+                cx="280"
+                cy="280"
+                r="251"
+                stroke="#bda9ff"
+                stroke-opacity=".12"
+              />
+              <circle
+                cx="280"
+                cy="280"
+                r="188"
+                stroke="#bda9ff"
+                stroke-opacity=".15"
+                stroke-dasharray="2 7"
+              />
+              <path
+                d="M0 280H560M280 0V560"
+                stroke="#bda9ff"
+                stroke-opacity=".1"
+              />
+              <circle cx="280" cy="280" r="250" fill="url(#grid)" />
+              <g class="signal-glyph"><g transform="translate(50 38) scale(7.4)" fill="#bda9ff"><path d="M8 11 37 25 25 34Z"/><path fill-rule="evenodd" d="M5 40 27 35 42 22C46 18 51 19 54 24L56 27 63 29 55 33C52 44 42 49 29 47L14 54 18 44 5 44ZM30 36 36 30 42 36 36 42ZM49 25a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3Z"/></g></g>
+              <circle
+                class="packet packet-a"
+                cx="280"
+                cy="29"
+                r="5"
+                fill="#bda9ff"
+              />
+              <circle
+                class="packet packet-b"
+                cx="531"
+                cy="280"
+                r="4"
+                fill="#bda9ff"
+              />
+            </svg>
+            <div class="orbit-label label-response">
+              <span class="tiny-dot success"></span>response.in
+              <span>200 OK</span>
+            </div>
+            <div class="art-caption">
+              A packet of possibility.
+            </div>
+          </div>
+        </div>
+        <div class="hero-bottom">
+          <div><i data-lucide="hard-drive"></i>Local storage</div>
+          <div><i data-lucide="braces"></i>OpenAPI 3.1 export</div>
+          <div><i data-lucide="git-branch"></i>JSON you can version</div>
+          <a href="#workbench"
+            >Explore the workbench <i data-lucide="arrow-down"></i
+          ></a>
+        </div>
+      </section>
+      <section class="workbench-section" id="workbench">
+        <div class="wrap">
+          <div class="section-heading">
+            <div>
+              <span class="section-kicker">The workbench</span>
+              <h2>Less between you<br />and the response.</h2>
+            </div>
+            <p>
+              Compose a request. Inspect the answer. <br />Keep your collections
+              close. <br />No account needed to begin.
+            </p>
+          </div>
+          <div class="product-window">
+            <div class="window-top">
+              <div class="window-dots">
+                <span></span><span></span><span></span>
+              </div>
+              <span>PacketLark</span
+              ><span class="window-local"
+                ><span class="tiny-dot success"></span>Local workspace</span
+              >
+            </div>
+            <div class="demo-shell">
+              <aside class="demo-sidebar">
+                <span class="demo-section-title"
+                  >Collections <i data-lucide="plus"></i></span
+                ><span class="demo-folder"
+                  ><i data-lucide="folder"></i>My first API</span
+                ><button class="demo-request selected" data-demo="profile">
+                  <span>GET</span>Get a profile</button
+                ><button class="demo-request" data-demo="projects">
+                  <span>GET</span>List projects</button
+                ><span class="demo-storage"
+                  ><i data-lucide="hard-drive"></i>Saved on your machine</span
+                >
+              </aside>
+              <div class="demo-main">
+                <div class="demo-breadcrumb">
+                  My first API <span>/</span>
+                  <strong id="demo-title">Get a profile</strong
+                  ><span class="demo-badge">Interactive preview</span>
+                </div>
+                <div class="demo-url">
+                  <span>GET</span
+                  ><code id="demo-url">https://api.example.com/v1/profile</code
+                  ><button id="demo-send">
+                    Send<i data-lucide="arrow-up-right"></i>
+                  </button>
+                </div>
+                <div class="demo-tabs">
+                  <span class="active">Response</span><span>JSON</span
+                  ><span class="demo-status" id="demo-status" role="status"
+                    >Sample response</span
+                  >
+                </div>
+                <div class="demo-code">
+                  <div class="line-numbers" aria-hidden="true">
+                    1<br />2<br />3<br />4<br />5<br />6<br />7<br />8<br />9
+                  </div>
+                  <pre id="demo-code">{
+  <span class="code-key">"name"</span>: <span class="code-string">"Alex Morgan"</span>,
+  <span class="code-key">"role"</span>: <span class="code-string">"Developer"</span>,
+  <span class="code-key">"workspace"</span>: {
+    <span class="code-key">"name"</span>: <span class="code-string">"A good place to build"</span>,
+    <span class="code-key">"local"</span>: <span class="code-bool">true</span>
+  },
+  <span class="code-key">"ready"</span>: <span class="code-bool">true</span>
+}</pre>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="preview-caption">
+            <span
+              >Try the preview: switch requests and press Send. Sample data
+              stays in this page.</span
+            ><a class="local-studio-link" href="studio.html"
+              >Open your local studio <i data-lucide="arrow-up-right"></i
+            ></a>
+          </div>
+          <div class="feature-notes">
+            <article>
+              <i data-lucide="send"></i>
+              <h3>Make the call.</h3>
+              <p>
+                HTTP methods, query parameters, headers, request bodies, and
+                everyday authentication.
+              </p>
+            </article>
+            <article>
+              <i data-lucide="flask-conical"></i>
+              <h3>Check your assumptions.</h3>
+              <p>
+                Pre-request JavaScript and response assertions, with a familiar
+                subset of the pm API.
+              </p>
+            </article>
+            <article>
+              <i data-lucide="folder-git-2"></i>
+              <h3>Keep the context.</h3>
+              <p>
+                Collections and environments in readable local JSON. Import
+                Postman collections or cURL.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+      <section class="capture-section wrap" id="capture">
+        <div class="capture-intro">
+          <span class="section-kicker">Traffic to spec</span>
+          <h2>Real traffic.<br />A clearer picture.</h2>
+          <p>
+            Working with an undocumented HTTP API? Forward calls through the
+            local proxy and turn the responses you observe into something you
+            can build on.
+          </p>
+          <a class="quiet-link" href="#start"
+            >Try it with your API<i data-lucide="arrow-up-right"></i
+          ></a>
+        </div>
+        <div class="pipeline">
+          <div class="pipeline-row">
+            <span class="step-number">1</span>
+            <div>
+              <h3>Capture a conversation</h3>
+              <p>Forward HTTP requests through port 8085.</p>
+            </div>
+            <i data-lucide="radio"></i>
+          </div>
+          <div class="pipeline-connector"></div>
+          <div class="pipeline-row">
+            <span class="step-number">2</span>
+            <div>
+              <h3>Find the shape</h3>
+              <p>Infer JSON schemas and recognize common IDs.</p>
+            </div>
+            <i data-lucide="scan-line"></i>
+          </div>
+          <div class="pipeline-connector"></div>
+          <div class="pipeline-row output">
+            <span class="step-number">3</span>
+            <div>
+              <h3>Take it into your project</h3>
+              <p>Export OpenAPI 3.1 or a TypeScript client draft.</p>
+            </div>
+            <i data-lucide="file-code-2"></i>
+          </div>
+          <p class="capture-limit">
+            A starting point, shaped by what you capture. Review generated
+            schemas and code before use. HTTPS CONNECT interception is not
+            supported.
+          </p>
+        </div>
+      </section>
+      <section class="principles-section" id="principles">
+        <div class="wrap principles-grid">
+          <h2>Your APIs.<br />Your machine.<br />Your pace.</h2>
+          <div class="principles-copy">
+            <p class="large-copy">Good tools give you room to think.</p>
+            <p>
+              PacketLark is an independent, open-source side project for developers who
+              want a small, understandable HTTP workspace. It stores its
+              workspace locally and doesn't require a PacketLark account.
+            </p>
+            <p>
+              It’s early. It doesn’t replace Postman’s collaboration, protocol
+              coverage, or automation platform. If a focused local workflow fits
+              you, there’s something useful here.
+            </p>
+            <a
+              href="https://github.com/abrar225/packetlark"
+              class="quiet-link"
+              >Explore the source<i data-lucide="arrow-up-right"></i
+            ></a>
+          </div>
+        </div>
+      </section>
+      <section class="start-section wrap" id="start">
+        <div>
+          <span class="section-kicker">Build something</span>
+          <h2>A fresh workspace.<br />On familiar ground.</h2>
+          <p>Node.js 22 or newer. A terminal. Your next idea.</p>
+          <a class="button button-primary local-studio-link" href="studio.html"
+            >Open local studio<i data-lucide="arrow-up-right"></i
+          ></a>
+        </div>
+        <div class="install-block">
+          <div class="install-heading">
+            <span>Start on your machine</span
+            ><button id="copy-install" aria-label="Copy installation commands">
+              <i data-lucide="copy"></i><span>Copy</span>
+            </button>
+          </div>
+          <pre><code id="install-code">git clone https://github.com/abrar225/packetlark.git
+cd packetlark
+npm ci
+npm run build
+npm start</code></pre>
+          <div class="install-foot">
+            <span class="tiny-dot success"></span>Then open localhost:4040
+            <span>→</span>
+          </div>
+        </div>
+      </section>
+      <section class="start-section wrap" id="agents">
+        <div>
+          <span class="section-kicker">With your coding agent</span>
+          <h2>Let your agent<br />run the requests.</h2>
+          <p>
+            PacketLark includes a local MCP server. Register it once with Codex
+            or Claude Code, and your agent can list your saved collections, run
+            them, and send a request. It runs on your machine, against the
+            workspace you choose.
+          </p>
+          <p>
+            Check the paths before you register it, and keep your client’s
+            approval prompts on.
+          </p>
+        </div>
+        <div class="install-block">
+          <div class="install-heading">
+            <span>Register the local MCP server</span>
+          </div>
+          <pre><code># Codex
+codex mcp add packetlark -- \
+  node /absolute/path/to/packetlark/bin/packetlark.js mcp \
+  --workspace /absolute/path/to/api-project
+
+# Claude Code
+claude mcp add --transport stdio packetlark -- \
+  node /absolute/path/to/packetlark/bin/packetlark.js mcp \
+  --workspace /absolute/path/to/api-project</code></pre>
+          <div class="install-foot">
+            <span class="tiny-dot success"></span>Tools: list_collections,
+            run_collection, send_request
+          </div>
+        </div>
+      </section>
+      <section class="faq-section wrap">
+        <h2>A few things to know.</h2>
+        <div class="faqs">
+          <details>
+            <summary>
+              Is PacketLark a replacement for Postman?<i data-lucide="plus"></i>
+            </summary>
+            <p>
+              For basic local HTTP requests, collections, and scripts, it may
+              fit. For OAuth flows, gRPC, WebSockets, team collaboration,
+              monitors, mock servers, or mature CI workflows, use a tool with
+              those capabilities. PacketLark’s most interesting workflow is capturing
+              HTTP traffic and inferring a spec.
+            </p>
+          </details>
+          <details>
+            <summary>
+              Does the studio work without the internet?<i
+                data-lucide="plus"
+              ></i>
+            </summary>
+            <p>
+              The interface, fonts, icons, and workspace run locally after
+              installation. Calling a remote API still requires a network
+              connection. Collections and environment values are plain files, so
+              keep credentials out of Git and only run scripts you trust.
+            </p>
+          </details>
+          <details>
+            <summary>
+              What does the traffic proxy capture?<i data-lucide="plus"></i>
+            </summary>
+            <p>
+              HTTP requests explicitly routed through it, including HTTPS
+              targets using the /https://target path or X-Target-Url header. It
+              doesn’t decrypt browser HTTPS CONNECT tunnels. Traffic is held in
+              memory, capped at 500 records, and can contain sensitive data.
+            </p>
+          </details>
+          <details>
+            <summary>Can I contribute?<i data-lucide="plus"></i></summary>
+            <p>
+              Yes. PacketLark is MIT licensed. Read the source, try it against your own
+              API, and share an issue or a pull request on
+              <a href="https://github.com/abrar225/packetlark">GitHub</a>.
+              Reliability, migration compatibility, and everyday usability are
+              especially valuable contributions.
+            </p>
+          </details>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer wrap">
+      <a class="wordmark" href="#" aria-label="Back to top"
+        ><img src="brand/packetlark-symbol.svg" alt="" width="36" height="36" /><span
+          >packetlark</span
+        ></a
+      ><span>Made for the curious. Built in the open.</span>
+      <div>
+        <a href="https://github.com/abrar225/packetlark"
+          >GitHub<i data-lucide="arrow-up-right"></i></a
+        ><a href="https://github.com/abrar225/packetlark/blob/main/LICENSE"
+          >MIT license</a
+        >
+      </div>
+    </footer>
+    <div id="copy-status" class="copy-status" role="status"></div>
+  </body>
+</html>
