@@ -139,6 +139,7 @@ export function normalizeNetworkError(
 
 export interface ExecutionOptions {
   secrets?: SecretRedactor;
+  lookup?: import('node:net').LookupFunction;
   resolveCredential?: (ref: string, origin: string) => Promise<string>;
   resolveOAuth?: (connectionId: string, origin: string) => Promise<string>;
   resolveFile?: (fileId: string) => Promise<SelectedFile>;
@@ -760,7 +761,7 @@ export class HttpExecutor {
             413,
           );
         transportAttempted = true;
-        response = await sendHttp(url, {method,headers:outgoing,body,signal,maxRequestBytes,tls:url.origin===initialOrigin?tls:undefined,onProgress:options.onProgress});
+        response = await sendHttp(url, {method,headers:outgoing,body,signal,maxRequestBytes,lookup:options.lookup,tls:url.origin===initialOrigin?tls:undefined,onProgress:options.onProgress});
         for (const [name,value] of response.headerEntries) options.secrets.observeHeader(name,value);
         for (const [name,cookie] of response.headerEntries)
           if (name.toLowerCase()==="set-cookie") await jar.setCookie(cookie,url.href,{ignoreError:true});

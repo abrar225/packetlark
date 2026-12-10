@@ -19,6 +19,8 @@ Limits include 2 MiB input files, 1,000 iterations/default requests, 120 seconds
 
 See [extension instructions](../extensions/vscode/README.md). `npm run build:extension` typechecks/bundles it. Install the packaged VSIX, set `packetlark.runtimePath` in **User Settings** to the built checkout, then run **PacketLark: Open API Studio**. Only trusted local file workspaces are supported. The service starts on free loopback ports and writes `.packetlark` inside the opened workspace. There is no Marketplace publication yet.
 
+For the separate multi-user deployment and KnackHound integration, see [Hosted PacketLark beta](HOSTED_BETA.md).
+
 ## MCP clients
 
 Run `node /absolute/path/to/packetlark/bin/packetlark.js mcp --workspace /absolute/path/to/api-project`. Stdout is reserved for MCP; tools are `list_collections`, `run_collection` and `send_request`. `list_collections` reads saved metadata; execution tools can modify remote systems and collection scripts may make further requests. Environment values and response bodies are not returned by default. `send_request` can return a body when explicitly requested; do not enable that for secret-bearing responses unnecessarily. No shell execution/file-path arguments are exposed as tools.

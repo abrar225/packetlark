@@ -1,3 +1,4 @@
+import type { LookupFunction } from 'node:net';
 import http, { type IncomingMessage } from 'node:http';
 import https from 'node:https';
 import { Readable } from 'node:stream';
@@ -21,6 +22,7 @@ export interface TransportResponse { status:number;statusText:string;headers:Ord
 export interface TransportOptions {
   method:string;headers:OrderedHeaders;body?:AsyncIterable<Uint8Array>|Uint8Array|string;
   signal:AbortSignal;maxRequestBytes:number;
+  lookup?:LookupFunction;
   tls?:{ca?:string;cert?:string;key?:string;passphrase?:string};
   onProgress?:(progress:Progress)=>void|Promise<void>;
 }
@@ -31,7 +33,7 @@ export async function sendHttp(url:URL, options:TransportOptions):Promise<Transp
     const raw=options.headers.entries.flat();
     // Host is automatic only with object headers in Node; preserve explicit order otherwise.
     if (!options.headers.has('host')) raw.push('Host',url.host);
-    const req=(url.protocol==='https:'?https:http).request(url,{method:options.method,headers:raw,signal:options.signal,...options.tls,rejectUnauthorized:true},(res:IncomingMessage)=>{
+    const req=(url.protocol==='https:'?https:http).request(url,{method:options.method,headers:raw,signal:options.signal,...(options.lookup ? { lookup: options.lookup, agent: false, autoSelectFamily: false } : {}),...options.tls,rejectUnauthorized:true},(res:IncomingMessage)=>{
       const headers=new OrderedHeaders(); const entries:Array<[string,string]>=[];
       for(let i=0;i<res.rawHeaders.length;i+=2){headers.append(res.rawHeaders[i],res.rawHeaders[i+1]);entries.push([res.rawHeaders[i],res.rawHeaders[i+1]]);}
       let body:Readable=res;

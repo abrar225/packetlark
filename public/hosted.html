@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>PacketLark · API workbench</title>
+  <link rel="icon" href="/brand/packetlark-symbol.svg">
+  <link rel="stylesheet" href="/hosted.css">
+  <script src="/hosted.js" defer></script>
+</head>
+<body>
+  <header>
+    <a href="/" class="brand"><img src="/brand/packetlark-symbol.svg" alt="" width="36" height="36">PacketLark</a>
+    <form id="logout" action="/auth/logout" method="post" hidden><button type="submit">Sign out</button></form>
+  </header>
+  <main>
+    <section id="welcome">
+      <h1>API workbench</h1>
+      <p>Run read-only checks against your approved staging APIs.</p>
+      <a class="button primary" id="login" href="/auth/login">Sign in with GitHub</a>
+    </section>
+    <p id="notice" role="status" aria-live="polite"></p>
+    <div id="workspace" hidden>
+      <nav aria-label="Workbench"><a href="#request">Request</a><a href="#environments">Environments</a><a href="#suites">Suites</a><a href="#history">Run history</a></nav>
+      <div class="grid">
+        <section id="request">
+          <h1>Send a request</h1>
+          <form id="composer">
+            <label>Environment <select class="environment" name="environmentId" required></select></label>
+            <div class="row"><label>Method <select name="method"><option>GET</option><option>HEAD</option></select></label>
+            <label class="grow">Path <input name="path" placeholder="/health" required maxlength="2048"></label></div>
+            <div class="row"><label class="grow">Expected status <input name="status" type="number" min="100" max="599" placeholder="200"></label>
+            <label class="grow">Maximum latency (ms) <input name="maxMs" type="number" min="1" max="4000" placeholder="1000"></label></div>
+            <details><summary>JSON Schema assertion</summary><label>Schema <textarea name="schema" rows="4" maxlength="8192" placeholder='{"type":"object"}'></textarea></label></details>
+            <button class="primary" type="submit">Send request</button>
+          </form>
+        </section>
+        <section id="report" aria-labelledby="report-title">
+          <h2 id="report-title">Run result</h2>
+          <p id="report-caption">Send a request or open a run from history.</p>
+          <ol id="results"></ol>
+          <details id="preview" hidden><summary>Redacted response preview</summary><pre id="response"></pre></details>
+          <a id="report-link" hidden>Open saved report</a>
+        </section>
+        <section id="environments">
+          <h2>Environments</h2>
+          <ul class="items" id="environment-list"></ul>
+          <form id="new-environment">
+            <label>Name <input name="name" required maxlength="80" placeholder="Orders staging"></label>
+            <label>HTTPS origin <input name="origin" type="url" required maxlength="512" placeholder="https://staging.example.com"></label>
+            <button type="submit">Add environment</button>
+          </form>
+        </section>
+        <section id="suites">
+          <h2>Suites</h2>
+          <ul class="items" id="suite-list"></ul>
+          <form id="suite-run">
+            <label>Suite <select name="suiteId" id="suite-selection" required></select></label>
+            <label>Environment <select class="environment" name="environmentId" required></select></label>
+            <button class="primary" type="submit">Run suite</button>
+          </form>
+          <details id="suite-details"><summary>Create or edit a suite</summary>
+            <form id="suite-editor">
+              <input name="id" type="hidden">
+              <label>Name <input name="name" required maxlength="80" placeholder="Orders smoke"></label>
+              <label>Checks (JSON) <textarea name="checks" required rows="6" maxlength="52000" placeholder='[{"method":"GET","path":"/health","status":200}]'></textarea></label>
+              <div class="row"><button type="submit">Save suite</button><button type="reset">New suite</button></div>
+            </form>
+          </details>
+        </section>
+      </div>
+      <section id="history"><h2>Run history</h2><ul id="run-list" class="items"></ul></section>
+    </div>
+  </main>
+</body>
+</html>
