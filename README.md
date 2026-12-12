@@ -1,6 +1,6 @@
-<img src="public/brand/packetlark-symbol.svg" width="64" height="64" alt="PacketLark lark logo" />
+<img src=".github/project-cover.svg" width="100%" alt="PacketLark · Compose requests and inspect the traffic they generate.">
 
-# PacketLark
+[Preview](https://packetlark.knackhound.online/) · [Core](src/core/) · [Tests](tests/) · [Design](DESIGN.md)
 
 A local API development workbench for requests, repeatable tests, and traffic discovery. Independent, open source, and MIT licensed.
 
