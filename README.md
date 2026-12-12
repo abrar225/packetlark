@@ -4,7 +4,7 @@
 
 A local API development workbench for requests, repeatable tests, and traffic discovery. Independent, open source, and MIT licensed.
 
-[PacketLark website](https://abrar225.github.io/packetlark/) · [Vector logo](public/brand/packetlark-symbol.svg)
+[PacketLark website](https://packetlark.knackhound.online/) · [Vector logo](public/brand/packetlark-symbol.svg)
 
 ![PacketLark](assets/preview.png)
 
